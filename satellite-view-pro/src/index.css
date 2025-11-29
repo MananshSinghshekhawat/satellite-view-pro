@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 40 33% 94%;  /* Warm cream/beige */
+    --foreground: 222 47% 11%;
+    
+    /* Sidebar - Dark slate */
+    --sidebar-background: 220 18% 20%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-accent: 220 18% 25%;
+    --sidebar-border: 220 18% 15%;
+    
+    /* Panel - Lighter warm tone */
+    --panel: 40 30% 96%;
+    --panel-foreground: 222 47% 11%;
+    
+    /* Primary - Coral/Orange accent */
+    --primary: 24 95% 53%;  /* #F97316 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 24 95% 45%;
+    
+    /* Card & Popover */
+    --card: 40 30% 96%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Secondary - Muted tones */
+    --secondary: 40 25% 90%;
+    --secondary-foreground: 222 47% 11%;
+    
+    /* Muted */
+    --muted: 40 20% 88%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Accent */
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 24 95% 53%;
+    
+    /* Radius */
+    --radius: 0.5rem;
+    
+    /* Map controls */
+    --map-control-bg: 0 0% 100%;
+    --map-control-shadow: 0 0% 0% / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* Leaflet map styles */
+  .leaflet-container {
+    font-family: inherit;
+  }
+  
+  .leaflet-control-zoom a,
+  .leaflet-control-layers-toggle {
+    @apply bg-map-control-bg text-foreground;
+  }
+  
+  .leaflet-control-zoom a:hover,
+  .leaflet-control-layers-toggle:hover {
+    @apply bg-muted;
+  }
+  
+  /* Custom map controls */
+  .map-control {
+    @apply bg-white rounded-lg shadow-lg border border-border;
+  }
+  
+  .map-control-button {
+    @apply w-10 h-10 flex items-center justify-center text-foreground hover:bg-muted transition-colors;
+  }
+  
+  /* Drawing styles */
+  .leaflet-draw-toolbar a {
+    @apply bg-white text-foreground;
+  }
+  
+  .leaflet-draw-toolbar a:hover {
+    @apply bg-muted;
+  }
+}
